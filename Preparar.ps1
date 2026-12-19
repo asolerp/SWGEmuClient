@@ -67,7 +67,7 @@
         elseif (ConfirmarPaso 'Abrir la instalacion de Visual Studio Community con los componentes del proyecto') {
             $ids = (Get-Content $config -Raw | ConvertFrom-Json).components
             if (!$ids -or ($ids -notmatch '^[A-Za-z0-9.]+$')) { throw 'Lista de componentes inesperada.' }
-            $options = '--wait --norestart --add ' + ($ids -join ' --add ')
+            $options = '--wait --add ' + ($ids -join ' --add ')
             InstalarPaquete 'Microsoft.VisualStudio.Community' $options
         }
         Write-Host 'Revisa el espacio indicado antes de aceptar. Al terminar vuelve a ejecutar este bloque.'
