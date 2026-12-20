@@ -4,6 +4,8 @@ public class SWGUIHolo : ModuleRules
 {
 	public SWGUIHolo(ReadOnlyTargetRules Target) : base(Target)
 	{
+		// Keep file-local helpers isolated when UBT groups C++ sources.
+		bUseUnity = false;
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
 		PublicDependencyModuleNames.AddRange(new string[] {

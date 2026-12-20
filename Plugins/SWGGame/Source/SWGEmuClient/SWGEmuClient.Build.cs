@@ -6,6 +6,8 @@ public class SWGEmuClient : ModuleRules
 {
 	public SWGEmuClient(ReadOnlyTargetRules Target) : base(Target)
 	{
+		// Keep file-local helpers isolated when UBT groups C++ sources.
+		bUseUnity = false;
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
 		PublicDependencyModuleNames.AddRange(new string[] {

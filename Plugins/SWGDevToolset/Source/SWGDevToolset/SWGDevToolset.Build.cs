@@ -6,6 +6,8 @@ public class SWGDevToolset : ModuleRules
 {
 	public SWGDevToolset(ReadOnlyTargetRules Target) : base(Target)
 	{
+		// Keep file-local helpers isolated when UBT groups C++ sources.
+		bUseUnity = false;
 		PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
 
 		PublicDependencyModuleNames.AddRange(
